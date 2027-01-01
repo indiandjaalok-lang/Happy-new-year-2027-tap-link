@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>हैप्पी न्यू ईयर, टैप द लिंक</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      background: #070b14;
+      color: #f8fafc;
+      font-family: system-ui, -apple-system, sans-serif;
+      text-align: center;
+      padding: 1.25rem;
+      overflow: hidden;
+    }
+    .shake {
+      animation: shakeScreen 0.14s infinite;
+    }
+    @keyframes shakeScreen {
+      0%   { transform: translate(0, 0) rotate(0deg); }
+      25%  { transform: translate(-8px, 5px) rotate(-0.8deg); }
+      50%  { transform: translate(8px, -6px) rotate(0.8deg); }
+      75%  { transform: translate(-6px, -4px) rotate(-0.5deg); }
+      100% { transform: translate(6px, 4px) rotate(0.5deg); }
+    }
+    .card {
+      width: 100%;
+      max-width: 360px;
+      padding: 2rem 1.5rem;
+      border-radius: 18px;
+      background: #111827;
+      border: 1px solid #334155;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+    }
+    .top-label {
+      font-size: 0.9rem;
+      color: #93c5fd;
+      margin-bottom: 0.75rem;
+      letter-spacing: 0.3px;
+    }
+    .alert-title {
+      color: #f87171;
+      font-size: 1.5rem;
+      font-weight: 800;
+      margin: 0 0 0.5rem;
+    }
+    .sub {
+      color: #cbd5e1;
+      margin: 0 0 1rem;
+    }
+    .timer {
+      font-variant-numeric: tabular-nums;
+      font-size: 1.1rem;
+      color: #fca5a5;
+      font-weight: 700;
+    }
+    .ny-title {
+      color: #facc15;
+      font-size: 2rem;
+      font-weight: 800;
+      margin: 0.25rem 0 0.5rem;
+    }
+    .ny-msg {
+      color: #e2e8f0;
+      margin: 0;
+    }
+  </style>
+</head>
+<body>
+  <div class="card shake" id="card">
+    <div class="top-label">हैप्पी न्यू ईयर, टैप द लिंक</div>
+    <h1 class="alert-title">⚠️ मोबाइल खराब हो गया है!</h1>
+    <p class="sub">स्क्रीन अपने आप हिल रही है... सिस्टम रीसेट हो रहा है।</p>
+    <div class="timer" id="timer">5 सेकंड बाकी</div>
+  </div>
+
+  <script>
+    let left = 5;
+    const timerEl = document.getElementById('timer');
+    const cardEl = document.getElementById('card');
+
+    const interval = setInterval(() => {
+      left -= 1;
+      if (left > 0) {
+        timerEl.textContent = `${left} सेकंड बाकी`;
+      }
+    }, 1000);
+
+    setTimeout(() => {
+      clearInterval(interval);
+      cardEl.classList.remove('shake');
+      cardEl.innerHTML = `
+        <div class="top-label">हैप्पी न्यू ईयर, टैप द लिंक</div>
+        <div class="ny-title">🎉 Happy New Year 2027! 🎉</div>
+        <p class="ny-msg">सिर्फ़ 5 सेकंड का मज़ाक था — आपका मोबाइल बिल्कुल ठीक है।</p>
+      `;
+    }, 5000);
+  </script>
+</body>
+</html>
